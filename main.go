@@ -1,3 +1,4 @@
+// lambda-basic-auth runs an auth check for lambdas
 package main
 
 import (
@@ -28,6 +29,7 @@ func loadConfig() error {
 	cf.OnError = func(_ *s3.ConfigFile, err error) {
 		fmt.Println(err)
 	}
+	//revive:disable-next-line:add-constant
 	cf.Autoreload(60)
 
 	return nil
@@ -67,6 +69,7 @@ func parseBasicAuth(auth string) (username, password string, ok bool) {
 	if !strings.HasPrefix(auth, "Basic ") {
 		return "", "", false
 	}
+	//revive:disable-next-line:add-constant
 	c, err := base64.StdEncoding.DecodeString(auth[6:])
 	if err != nil {
 		return "", "", false
