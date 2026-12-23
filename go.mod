@@ -1,10 +1,10 @@
 module github.com/akerl/lambda-basic-auth
 
-go 1.20
+go 1.26
 
 require (
 	github.com/akerl/go-lambda v0.6.0
-	github.com/aws/aws-lambda-go v1.41.0
+	github.com/aws/aws-lambda-go v1.55.1
 )
 
 require (
